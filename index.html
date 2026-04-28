@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pierce Janssen E. Ganotice — Digital Arts Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #1a1410;
+    --paper: #fdf7f0;
+    --cream: #f4ece0;
+    --rust: #c25a2a;
+    --rust-dark: #9e4520;
+    --gold: #b8860b;
+    --muted: #7a6a58;
+    --light-muted: #c8b8a6;
+    --border: #ddd0c0;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--light-muted); border-radius: 3px; }
+
+
+  /* ─── SECTIONS ─── */
+  .page { display: none; }
+  .page.active { display: block; }
+  #cover.active { display: flex; }
+
+  /* ─── COVER ─── */
+  #cover {
+    min-height: 100vh;
+    background: var(--ink);
+    color: var(--paper);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center;
+    padding: 4rem 2rem 6rem;
+    position: relative; overflow: hidden;
+  }
+  #cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(194,90,42,0.22) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 20%, rgba(184,134,11,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(194,90,42,0.08) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  #cover::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .cover-inner { position: relative; z-index: 1; max-width: 700px; }
+  .cover-eyebrow {
+    font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 2.5rem;
+    display: flex; align-items: center; gap: 1rem; justify-content: center;
+  }
+  .cover-eyebrow::before, .cover-eyebrow::after {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--rust);
+  }
+  .cover-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 90px);
+    font-weight: 700; line-height: 1.0;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+  .cover-course {
+    font-family: 'Playfair Display', serif;
+    font-style: italic; font-weight: 400;
+    font-size: clamp(17px, 2.5vw, 24px);
+    color: var(--light-muted);
+    margin-bottom: 3rem;
+  }
+  .cover-divider {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--rust), transparent);
+    margin: 0 auto 2.5rem;
+  }
+  .cover-meta {
+    display: flex; flex-direction: column; gap: 0.5rem;
+    font-size: 13px; color: rgba(253,247,240,0.5);
+  }
+  .cover-meta strong { color: rgba(253,247,240,0.85); font-weight: 400; }
+  .cover-contact {
+    margin-top: 2rem;
+    font-size: 12px;
+    color: rgba(253,247,240,0.35);
+    letter-spacing: 0.06em;
+  }
+  .cover-scroll-cue {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(253,247,240,0.3); cursor: pointer;
+    animation: float 2.5s ease-in-out infinite;
+  }
+  .scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--rust), transparent); }
+  @keyframes float { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* ─── INNER PAGES ─── */
+  .page-inner { max-width: 860px; margin: 0 auto; padding: 5rem 2.5rem; }
+  .page-inner.wide { max-width: 1060px; }
+  .page-label {
+    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 0.6rem;
+  }
+  .page-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 50px);
+    font-weight: 400; line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  /* ─── TABLE OF CONTENTS ─── */
+  #toc { background: var(--cream); }
+  .toc-table { width: 100%; border-top: 1px solid var(--border); }
+  .toc-row {
+    display: grid; grid-template-columns: 56px 1fr 40px;
+    align-items: center; padding: 1.2rem 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer; transition: background 0.15s;
+    gap: 1rem;
+  }
+  .toc-row:hover { background: rgba(194,90,42,0.04); }
+  .toc-row:hover .toc-arrow { opacity: 1; transform: translateX(3px); }
+  .toc-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px; color: var(--rust);
+    font-style: italic;
+  }
+  .toc-info .toc-title { font-size: 14px; font-weight: 500; }
+  .toc-info .toc-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .toc-arrow {
+    font-size: 14px; color: var(--rust);
+    opacity: 0; transition: all 0.2s;
+    text-align: right;
+  }
+
+  /* ─── ARTIST STATEMENT ─── */
+  #statement { background: var(--paper); }
+  .statement-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(17px, 2vw, 20px);
+    line-height: 1.9; font-style: italic;
+    color: var(--ink);
+    border-left: 3px solid var(--rust);
+    padding-left: 2rem;
+    margin: 2rem 0 2.5rem;
+  }
+  .statement-author {
+    font-size: 13px; color: var(--muted);
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .statement-author::before { content: '—'; color: var(--rust); }
+
+  /* ─── MODULES ─── */
+  #modules { background: var(--paper); }
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 2rem; margin-top: 2.5rem;
+  }
+  .module-card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(26,20,16,0.12);
+  }
+  .module-card:hover .module-img-overlay { opacity: 1; }
+  .module-img {
+    width: 100%; aspect-ratio: 4/3;
+    background: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .module-img-overlay {
+    position: absolute; inset: 0;
+    background: rgba(26,20,16,0.45);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .module-img-overlay span {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: white; border: 1px solid rgba(255,255,255,0.6);
+    padding: 0.5rem 1.2rem; border-radius: 2px;
+  }
+  .module-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    display: none;
+  }
+  .module-img img.loaded { display: block; }
+  .module-placeholder {
+    display: flex; flex-direction: column;
+    align-items: center; gap: 1rem;
+  }
+  .placeholder-icon {
+    width: 52px; height: 52px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .placeholder-icon svg { width: 24px; height: 24px; opacity: 0.4; }
+  .placeholder-label {
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+  }
+  .module-body { padding: 1.5rem; }
+  .module-tag {
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--rust); margin-bottom: 0.4rem;
+  }
+  .module-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; font-weight: 400; line-height: 1.4;
+    margin-bottom: 0.6rem;
+  }
+  .module-desc { font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+  /* ─── LIGHTBOX ─── */
+  .lightbox {
+    display: none; position: fixed; inset: 0;
+    background: rgba(10,8,6,0.92);
+    z-index: 10000;
+    align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner {
+    display: flex; gap: 2.5rem; align-items: flex-start;
+    max-width: 1000px; width: 100%;
+    max-height: 90vh;
+  }
+  .lightbox-img-wrap {
+    flex: 1.4; min-width: 0;
+    background: #111;
+    border-radius: 2px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    max-height: 75vh;
+  }
+  .lightbox-img-wrap img {
+    width: 100%; max-height: 75vh;
+    object-fit: contain; display: block;
+  }
+  .lightbox-info {
+    flex: 1; min-width: 220px;
+    color: var(--paper);
+    display: flex; flex-direction: column; gap: 1rem;
+    padding-top: 0.5rem;
+  }
+  .lightbox-tag {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--rust);
+  }
+  .lightbox-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 2.5vw, 28px); font-weight: 400; line-height: 1.3;
+  }
+  .lightbox-desc {
+    font-size: 13px; color: rgba(253,247,240,0.55); line-height: 1.8;
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem;
+  }
+  .lightbox-close {
+    position: absolute; top: 1.5rem; right: 1.75rem;
+    background: none; border: none;
+    color: rgba(255,255,255,0.4); font-size: 28px;
+    cursor: pointer; line-height: 1; transition: color 0.2s;
+  }
+  .lightbox-close:hover { color: white; }
+  .lightbox-nav {
+    display: flex; gap: 0.75rem; margin-top: auto; padding-top: 1.5rem;
+  }
+  .lightbox-nav button {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.6);
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.5rem 1rem; border-radius: 2px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .lightbox-nav button:hover { background: rgba(255,255,255,0.15); color: white; }
+  .lightbox-edit-btn {
+    background: var(--rust); border: none;
+    color: white; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.5rem 1.2rem; border-radius: 2px;
+    cursor: pointer; transition: background 0.2s; margin-top: 0.5rem;
+    align-self: flex-start;
+  }
+  .lightbox-edit-btn:hover { background: var(--rust-dark); }
+  @media (max-width: 640px) {
+    .lightbox-inner { flex-direction: column; }
+    .lightbox-img-wrap { max-height: 45vh; }
+  }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(26,20,16,0.75);
+    z-index: 9999;
+    align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--paper);
+    border-radius: 4px;
+    padding: 2.5rem;
+    max-width: 540px; width: 100%;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+  .modal-subtitle { font-size: 12px; color: var(--muted); margin-bottom: 2rem; }
+  .form-group { margin-bottom: 1.5rem; }
+  .form-group label {
+    display: block;
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.5rem;
+  }
+  .form-group input[type="text"],
+  .form-group textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: var(--cream);
+    padding: 0.7rem 0.9rem;
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    color: var(--ink); border-radius: 2px;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input[type="text"]:focus,
+  .form-group textarea:focus { border-color: var(--rust); }
+  .form-group textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+  .upload-area {
+    border: 1.5px dashed var(--border);
+    border-radius: 2px; padding: 2rem;
+    text-align: center; cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+  }
+  .upload-area:hover { border-color: var(--rust); background: rgba(194,90,42,0.03); }
+  .upload-area input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%;
+  }
+  .upload-area-text { font-size: 13px; color: var(--muted); }
+  .upload-area-text strong { color: var(--rust); }
+  .upload-preview { max-width: 100%; max-height: 180px; margin-top: 1rem; border-radius: 2px; display: none; }
+  .btn-row { display: flex; gap: 0.75rem; justify-content: flex-end; margin-top: 2rem; }
+  .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.6rem 1.5rem; border-radius: 2px;
+    cursor: pointer; border: 1px solid; transition: all 0.2s;
+  }
+  .btn-primary { background: var(--rust); color: white; border-color: var(--rust); }
+  .btn-primary:hover { background: var(--rust-dark); border-color: var(--rust-dark); }
+  .btn-ghost { background: transparent; color: var(--muted); border-color: var(--border); }
+  .btn-ghost:hover { color: var(--ink); border-color: var(--ink); }
+
+  /* ─── COVER EDIT PANEL ─── */
+  .cover-edit-trigger {
+    position: absolute; top: 4.5rem; right: 2rem;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: rgba(255,255,255,0.55);
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.45rem 1rem; border-radius: 2px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .cover-edit-trigger:hover { background: rgba(255,255,255,0.15); color: white; }
+
+  /* ─── WORD COUNT ─── */
+  .word-count { font-size: 11px; color: var(--muted); text-align: right; margin-top: 4px; }
+  .word-count.ok { color: #2d7a3a; }
+  .word-count.low { color: var(--rust); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 640px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { gap: 1rem; }
+    .page-inner { padding: 4rem 1.25rem; }
+    .modules-grid { grid-template-columns: 1fr; }
+    .toc-row { grid-template-columns: 44px 1fr 30px; }
+  }
+</style>
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</head>
+<body>
+
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 1 — COVER
+════════════════════════════════════════════════ -->
+<div id="cover" class="page active">
+  <button class="cover-edit-trigger" onclick="openCoverModal()">✎ Edit Info</button>
+  <div class="cover-inner">
+    <div class="cover-eyebrow">Digital Arts Portfolio</div>
+    <div class="cover-name" id="cv-name">Pierce Janssen E. Ganotice</div>
+    <div class="cover-course" id="cv-course">BS Information Technology, 2nd Year</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <div>Section: <strong id="cv-section">BSIT-2H</strong></div>
+      <div>University: <strong id="cv-school">University of Eastern Pangasinan</strong></div>
+    </div>
+    <div class="cover-contact" id="cv-contact">janssenganotice@gmail.com&nbsp;|&nbsp; 09XX-XXX-XXXX</div>
+  </div>
+  <div class="cover-scroll-cue" onclick="showPage('toc')">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 2 — TABLE OF CONTENTS
+════════════════════════════════════════════════ -->
+<div id="toc" class="page">
+  <div class="page-inner">
+    <div class="page-label">Portfolio</div>
+    <div class="page-heading">Table of Contents</div>
+    <div class="toc-table">
+      <div class="toc-row" onclick="showPage('statement')">
+        <div class="toc-num">00</div>
+        <div class="toc-info"><div class="toc-title">About</div><div class="toc-sub">About the artist</div></div>
+        <div class="toc-arrow">→</div>
+      </div>
+      <div class="toc-row" onclick="showPage('modules')">
+        <div class="toc-num">01</div>
+        <div class="toc-info"><div class="toc-title">Digital Visual World Collage</div><div class="toc-sub">Module 1</div></div>
+        <div class="toc-arrow">→</div>
+      </div>
+      <div class="toc-row" onclick="showPage('modules')">
+        <div class="toc-num">02</div>
+        <div class="toc-info"><div class="toc-title">Observational Drawing</div><div class="toc-sub">Module 2 — 7 Elements</div></div>
+        <div class="toc-arrow">→</div>
+      </div>
+      <div class="toc-row" onclick="showPage('modules')">
+        <div class="toc-num">03</div>
+        <div class="toc-info"><div class="toc-title">Abstract Composition</div><div class="toc-sub">Module 3</div></div>
+        <div class="toc-arrow">→</div>
+      </div>
+      <div class="toc-row" onclick="showPage('modules')">
+        <div class="toc-num">04</div>
+        <div class="toc-info"><div class="toc-title">Transformation Series</div><div class="toc-sub">Module 4 — 3 versions</div></div>
+        <div class="toc-arrow">→</div>
+      </div>
+      <div class="toc-row" onclick="showPage('modules')">
+        <div class="toc-num">05</div>
+        <div class="toc-info"><div class="toc-title">Filipino-Inspired Pattern Design</div><div class="toc-sub">Module 5</div></div>
+        <div class="toc-arrow">→</div>
+      </div>
+      <div class="toc-row" onclick="showPage('modules')">
+        <div class="toc-num">06–07</div>
+        <div class="toc-info"><div class="toc-title">Drawing or Painting Artwork</div><div class="toc-sub">Modules 6 & 7</div></div>
+        <div class="toc-arrow">→</div>
+      </div>
+      <div class="toc-row" onclick="showPage('modules')">
+        <div class="toc-num">08</div>
+        <div class="toc-info"><div class="toc-title">Digital Poster</div><div class="toc-sub">Module 8 — Graphic design</div></div>
+        <div class="toc-arrow">→</div>
+      </div>
+      <div class="toc-row" onclick="showPage('modules')">
+        <div class="toc-num">09</div>
+        <div class="toc-info"><div class="toc-title">Photo Narrative Series</div><div class="toc-sub">Module 9 — 3 photos</div></div>
+        <div class="toc-arrow">→</div>
+      </div>
+      <div class="toc-row" onclick="showPage('modules')">
+        <div class="toc-num">10</div>
+        <div class="toc-info"><div class="toc-title">Infographic — IT Topic</div><div class="toc-sub">Module 10</div></div>
+        <div class="toc-arrow">→</div>
+      </div>
+      <div class="toc-row" onclick="showPage('modules')">
+        <div class="toc-num">11</div>
+        <div class="toc-info"><div class="toc-title">Meme Series Creation</div><div class="toc-sub">Module 11</div></div>
+        <div class="toc-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 3 — ARTIST STATEMENT
+════════════════════════════════════════════════ -->
+<div id="statement" class="page">
+  <div class="page-inner">
+    <div class="page-label">Introduction</div>
+    <div class="page-heading">Artist Statement</div>
+    <div class="statement-text" id="st-text">
+      My digital portfolio explores the process of reading and interpreting visual art through a collection of curated images and personal analyses. I focus on how meaning is created in artworks by examining elements such as color, line, shape, texture, and composition. Through this portfolio, I aim to show that visual art is not only meant to be seen, but also to be understood and interpreted in different ways.
+
+I was inspired by the idea that every viewer brings their own perspective when looking at art. Because of this, I included my own interpretations alongside observations, showing how artworks can communicate emotions, stories, and messages without using words. Digital tools allowed me to organize my ideas clearly and present them in a creative and accessible format.
+
+This portfolio reflects my growth in understanding visual language and developing critical thinking skills. My goal is to encourage others to look deeper into artworks and realize that meaning is not always obvious—it is something we actively discover.
+    </div>
+    <div class="statement-author" id="st-author">Pierce Janssen E. Ganotice, 2026</div>
+    <div style="margin-top:2rem;">
+      <button class="module-edit-btn" onclick="openStatementModal()">✎ Edit Statement</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     PAGE 4 — MODULE OUTPUTS
+════════════════════════════════════════════════ -->
+<div id="modules" class="page">
+  <div class="page-inner wide">
+    <div class="page-label">Works</div>
+    <div class="page-heading">Module Outputs</div>
+    <div class="modules-grid" id="modules-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     MODALS
+════════════════════════════════════════════════ -->
+
+<!-- Cover Info Modal -->
+<div class="modal-overlay" id="cover-modal">
+  <div class="modal">
+    <h3>Cover Page Info</h3>
+    <div class="modal-subtitle">Fill in your personal details</div>
+    <div class="form-group"><label>Full Name</label><input type="text" id="inp-name" placeholder="e.g. Juan dela Cruz"></div>
+    <div class="form-group"><label>Course & Year</label><input type="text" id="inp-course" placeholder="e.g. BS Information Technology, 2nd Year"></div>
+    <div class="form-group"><label>Section</label><input type="text" id="inp-section" placeholder="e.g. IT21B1"></div>
+    <div class="form-group"><label>University</label><input type="text" id="inp-school" placeholder="e.g. University of Eastern Pangasinan"></div>
+    <div class="form-group"><label>Contact Info</label><input type="text" id="inp-contact" placeholder="email | phone | social"></div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="closeModal('cover-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCover()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Statement Modal -->
+<div class="modal-overlay" id="statement-modal">
+  <div class="modal">
+    <h3>Artist Statement</h3>
+    <div class="modal-subtitle"></div>
+    <div class="form-group">
+      <label>Statement</label>
+      <textarea id="inp-statement" style="min-height:180px;" oninput="countWords()" placeholder="Write your artist statement here..."></textarea>
+      <div class="word-count" id="wc-display">0 words</div>
+    </div>
+    <div class="form-group"><label>Your Name & Year</label><input type="text" id="inp-st-author" placeholder="e.g. Juan dela Cruz, 2025"></div>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="closeModal('statement-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveStatement()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Module Edit Modal -->
+<div class="modal-overlay" id="module-modal">
+  <div class="modal">
+    <h3 id="mod-modal-title">Edit Module</h3>
+    <div class="modal-subtitle" id="mod-modal-sub">Add your artwork details</div>
+    <div class="form-group">
+      <label>Artwork Title</label>
+      <input type="text" id="inp-mod-title" placeholder="e.g. Fragments of the Digital World">
+    </div>
+    <div class="form-group">
+      <label>Reflection / Description</label>
+      <textarea id="inp-mod-desc" placeholder="Describe your process, technique, or the meaning behind this work..."></textarea>
+    </div>
+    <p style="font-size:12px;color:var(--muted);background:var(--cream);border:1px solid var(--border);border-radius:3px;padding:0.75rem 1rem;line-height:1.6;">
+      📁 To show your image, place <strong id="mod-filename-hint">mod1.jpg</strong> in the <strong>same folder</strong> as <code>portfolio.html</code>
+    </p>
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="closeModal('module-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveModule()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightboxOnBg(event)">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <div class="lightbox-inner">
+    <div class="lightbox-img-wrap">
+      <img id="lb-img" src="" alt="">
+    </div>
+    <div class="lightbox-info">
+      <div class="lightbox-tag" id="lb-tag"></div>
+      <div class="lightbox-title" id="lb-title"></div>
+      <div class="lightbox-desc" id="lb-desc"></div>
+      <button class="lightbox-edit-btn" onclick="openModuleModalFromLightbox()">✎ Edit this module</button>
+      <div class="lightbox-nav">
+        <button onclick="lightboxNav(-1)">← Prev</button>
+        <button onclick="lightboxNav(1)">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ─── DATA ─── */
+const MODULE_DEFS = [
+  { tag:'Module 1',   name:'Digital Visual World Collage',    desc:'This visual collage represents my personality, interests, and inspirations. The black-and-white theme reflects depth, creativity, and individuality, while each image symbolizes fragments of who I am.' },
+  { tag:'Module 2',   name:'Observational Drawing',           desc:'This pencil sketch of a perfume bottle with a sharpener at the top, earpods and stapler.' },
+  { tag:'Module 3',   name:'Abstract Composition',            desc:'This colorful abstract artwork represents energy, imagination, and balance. The vibrant shapes and composition show creativity and the ability to turn simple forms into meaningful visual expression.' },
+  { tag:'Module 4',   name:'Transformation Series',           desc:'What I drew is an orange, but it doesn’t really look like an orange, right? Anyway, I chose to draw an orange because it was easy also we just need to do the three versions showing the progressive transformation of a chosen subject.' },
+  { tag:'Module 5',   name:'Filipino-Inspired Pattern Design',desc:'A decorative pattern inspired to our traditions' },
+  { tag:'Module 6–7', name:'Drawing or Painting Artwork',     desc:'The painting shows a moon in the middle of the sea, which represents peace for me. I painted this because the colors I used were simple and easy to work with—black, gray, and white.' },
+  { tag:'Module 8',   name:'Digital Poster',                  desc:'A digital poster that represents my hobby' },
+  { tag:'Module 9',   name:'Photo Narrative Series',          desc:'three pictures, one story. this activity was really fun.' },
+  { tag:'Module 10',  name:'Infographic — How to create a strong password',          desc:'While doing this Infographic, I also learned how to create a strong password.' },
+  { tag:'Module 11',  name:'Meme Series Creation',            desc:'This is the meme I created, featuring a picture of my classmate making a funny face.' },
+];
+
+let modules = MODULE_DEFS.map(m => ({
+  tag: m.tag, name: m.name, desc: m.desc,
+  customTitle: '', customDesc: '', img: null
+}));
+let editingIdx = null;
+
+/* ─── MODALS ─── */
+function openCoverModal() {
+  document.getElementById('inp-name').value    = document.getElementById('cv-name').textContent;
+  document.getElementById('inp-course').value  = document.getElementById('cv-course').textContent;
+  document.getElementById('inp-section').value = document.getElementById('cv-section').textContent;
+  document.getElementById('inp-school').value  = document.getElementById('cv-school').textContent;
+  document.getElementById('inp-contact').value = document.getElementById('cv-contact').textContent;
+  document.getElementById('cover-modal').classList.add('open');
+}
+function saveCover() {
+  document.getElementById('cv-name').textContent    = document.getElementById('inp-name').value    || 'Your Full Name';
+  document.getElementById('cv-course').textContent  = document.getElementById('inp-course').value  || 'Course & Year';
+  document.getElementById('cv-section').textContent = document.getElementById('inp-section').value || 'Section';
+  document.getElementById('cv-school').textContent  = document.getElementById('inp-school').value  || 'Your School / Institution';
+  document.getElementById('cv-contact').textContent = document.getElementById('inp-contact').value || 'Email | Phone | Social';
+  closeModal('cover-modal');
+}
+
+function openStatementModal() {
+  document.getElementById('inp-statement').value  = document.getElementById('st-text').textContent.trim();
+  document.getElementById('inp-st-author').value  = document.getElementById('st-author').textContent.trim();
+  countWords();
+  document.getElementById('statement-modal').classList.add('open');
+}
+function saveStatement() {
+  const txt = document.getElementById('inp-statement').value.trim();
+  if (txt) document.getElementById('st-text').textContent = txt;
+  const auth = document.getElementById('inp-st-author').value.trim();
+  if (auth) document.getElementById('st-author').textContent = auth;
+  closeModal('statement-modal');
+}
+function countWords() {
+  const v = document.getElementById('inp-statement').value.trim();
+  const wc = v ? v.split(/\s+/).length : 0;
+  const el = document.getElementById('wc-display');
+  el.textContent = wc + ' words';
+  el.className = 'word-count ' + (wc >= 150 && wc <= 200 ? 'ok' : 'low');
+}
+
+function openModuleModal(idx) {
+  editingIdx = idx;
+  const m = modules[idx];
+  document.getElementById('mod-modal-title').textContent = 'Edit: ' + m.tag;
+  document.getElementById('mod-modal-sub').textContent   = m.name;
+  document.getElementById('inp-mod-title').value = m.customTitle || '';
+  document.getElementById('inp-mod-desc').value  = m.customDesc  || '';
+  document.getElementById('mod-filename-hint').textContent = `mod${idx + 1}.jpg`;
+  document.getElementById('module-modal').classList.add('open');
+}
+function saveModule() {
+  const m = modules[editingIdx];
+  m.customTitle = document.getElementById('inp-mod-title').value.trim();
+  m.customDesc  = document.getElementById('inp-mod-desc').value.trim();
+  renderModules();
+  closeModal('module-modal');
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+/* Close modals on backdrop click */
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); });
+});
+
+/* ─── EXACT FILENAMES matching your folder ─── */
+const MOD_FILES = [
+  'mod1.jpg',    // Module 1
+  'mod2.jpg',    // Module 2
+  'mod3.jpg',    // Module 3
+  'mod4.jpg',    // Module 4
+  'mod5.jpg',    // Module 5
+  'mod6&7.jpg',  // Module 6-7
+  'mod8.jpg',    // Module 8
+  'mod9.jpg',    // Module 9
+  'mod10.jpg',   // Module 10
+  'mod11.png',   // Module 11
+];
+
+function imgTag(idx) {
+  const file = MOD_FILES[idx];
+  return `<img
+    src="${file}"
+    alt="Module ${idx+1}"
+    style="width:100%;height:100%;object-fit:cover;display:block;"
+    onerror="showPlaceholder(this, '${file}')">`;
+}
+
+function showPlaceholder(el, filename) {
+  el.style.display = 'none';
+  el.parentElement.innerHTML = `
+    <div class="module-placeholder">
+      <div class="placeholder-icon">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="4" width="20" height="16" rx="2" stroke="white" stroke-width="1.5"/>
+          <circle cx="8" cy="10" r="2" stroke="white" stroke-width="1.5"/>
+          <path d="M2 17l5-5 4 4 4-3 7 6" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="placeholder-label">Place ${filename} here</div>
+    </div>`;
+}
+
+/* ─── RENDER MODULES ─── */
+function renderModules() {
+  const grid = document.getElementById('modules-grid');
+  grid.innerHTML = modules.map((m, i) => `
+    <div class="module-card" onclick="openLightbox(${i})">
+      <div class="module-img">
+        ${imgTag(i)}
+        <div class="module-img-overlay"><span>View</span></div>
+      </div>
+      <div class="module-body">
+        <div class="module-tag">${m.tag}</div>
+        <div class="module-title">${m.customTitle || m.name}</div>
+        <div class="module-desc">${m.customDesc || m.desc}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ─── LIGHTBOX ─── */
+let lbIdx = null;
+function openLightbox(idx) {
+  lbIdx = idx;
+  const m = modules[idx];
+  const file = MOD_FILES[idx];
+  document.getElementById('lb-img').src = file;
+  document.getElementById('lb-img').onerror = function() { this.src=''; this.alt='No image — place ' + file + ' in the folder'; };
+  document.getElementById('lb-tag').textContent   = m.tag;
+  document.getElementById('lb-title').textContent = m.customTitle || m.name;
+  document.getElementById('lb-desc').textContent  = m.customDesc  || m.desc;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeLightboxOnBg(e) {
+  if (e.target === document.getElementById('lightbox')) closeLightbox();
+}
+function lightboxNav(dir) {
+  const next = (lbIdx + dir + modules.length) % modules.length;
+  openLightbox(next);
+}
+function openModuleModalFromLightbox() {
+  closeLightbox();
+  openModuleModal(lbIdx);
+}
+
+/* Keyboard nav */
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowRight') lightboxNav(1);
+  if (e.key === 'ArrowLeft')  lightboxNav(-1);
+});
+
+renderModules();
+</script>
+</body>
+</html>
